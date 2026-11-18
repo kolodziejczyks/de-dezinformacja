@@ -2,7 +2,7 @@
 
 Check a news link against public sources. The interface is Polish by default, with an English toggle.
 
-Enter a news link. Four checks run together. Each one has its own card, and a newer submit cancels the previous lookup.
+Enter a news link. The registration, CERT Polska, Wayback, and Tranco checks run together with a fact-check lookup. Each one has its own card, and a newer submit cancels the previous lookup.
 
 `BaseCheckService` looks up the site's registered domain over RDAP, the HTTP/JSON successor of WHOIS. Subdomains are reduced to the registrable name, and multi-part public suffixes stay intact: `przegladsportowy.onet.pl` is queried as `onet.pl`, `news.bbc.co.uk` as `bbc.co.uk`, and `news.example.com.pl` as `example.com.pl`. A host that is only `www` plus a public suffix (`www.gov.pl`) is queried as registered. The browser calls the [rdap.org](https://rdap.org/) bootstrap (`https://rdap.org/domain/<domain>`), which redirects to the registry's RDAP server. The result card shows the registrar, registration date, domain age, expiry, last update, registrant organization and country when the registry publishes them, nameservers, and status.
 
@@ -146,3 +146,24 @@ The list is a few megabytes and is not shared between processes. One API process
 ## License
 
 [Apache License 2.0](LICENSE).
+
+## Fact-check lookup
+
+Submitting a news link asks the [Google Fact Check Tools API](https://developers.google.com/fact-check/tools/api) (`claims:search`) for reviews of that address. The UI language is sent as `languageCode` (`pl` or `en`).
+
+### API key
+
+The key is not committed. The app reads it at runtime from `public/config/fact-check.json`.
+
+1. Enable **Fact Check Tools API** in [Google Cloud Console](https://console.cloud.google.com/apis/library/factchecktools.googleapis.com) and create an API key.
+2. Copy the example and set `apiKey`:
+
+```bash
+cp public/config/fact-check.example.json public/config/fact-check.json
+```
+
+3. Restart or refresh the app.
+
+A key used from this frontend is visible to anyone who can load the site. In Google Cloud, restrict it by HTTP referrer (local and production origins) and limit it to the Fact Check Tools API.
+
+`claims:search` has no field for the article being reviewed. `query` with the exact URL matches when that URL is itself a fact-check, and usually misses an ordinary news article. `query` with the bare domain (`onet.pl`, without `www` or `https://`) returns reviews that mention the outlet, including after a subdomain such as `wiadomosci.onet.pl` misses. `reviewPublisherSiteFilter` only keeps reviews published by that host, so this lookup does not send it.
