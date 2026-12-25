@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
@@ -9,6 +9,10 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CertCard } from '../checks/cert-card';
 import { TrancoCard } from '../checks/tranco-card';
 import { WaybackCard } from '../checks/wayback-card';
+import {
+  FactCheckResults,
+  FactCheckSubmission,
+} from '../fact-check/fact-check-results/fact-check-results';
 import { BaseCheckService } from '../services/base-check.service';
 import { CertCheckService } from '../services/cert-check.service';
 import {
@@ -39,6 +43,7 @@ import { newsLinkValidator, requiredNewsLink } from './news-link-validator';
     CertCard,
     WaybackCard,
     TrancoCard,
+    FactCheckResults,
   ],
   templateUrl: './news-search.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -58,6 +63,10 @@ export class NewsSearch {
     nonNullable: true,
   });
 
+  readonly submission = signal<FactCheckSubmission | null>(null);
+
+  private searchId = 0;
+
   onSubmit(event: Event): void {
     event.preventDefault();
     const trimmed = this.newsFormControl.value.trim();
@@ -72,6 +81,8 @@ export class NewsSearch {
     this.certCheck.check(trimmed);
     this.waybackCheck.check(trimmed);
     this.trancoCheck.check(trimmed);
+    this.searchId += 1;
+    this.submission.set({ link: trimmed, id: this.searchId });
   }
 
   /** The report stays up while any check is still running or has a result. */

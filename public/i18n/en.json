@@ -132,5 +132,17 @@
   "TRANCO.ERROR.UNAVAILABLE": "The Tranco list is temporarily unavailable.",
   "LINK.LINKEDIN": "LinkedIn, opens a new tab",
   "LINK.INSTAGRAM": "Instagram, opens a new tab",
-  "LINK.GITHUB": "GitHub, opens a new tab"
+  "LINK.GITHUB": "GitHub, opens a new tab",
+  "FACT_CHECK.HEADING": "Fact-checks",
+  "FACT_CHECK.LOADING": "Looking up fact-checks...",
+  "FACT_CHECK.NO_KEY": "No Fact Check Tools API key is configured. Add it to public/config/fact-check.json.",
+  "FACT_CHECK.EMPTY": "No fact-checks found for this link.",
+  "FACT_CHECK.ERROR": "Fact-checks could not be loaded. Check the API key and your connection, then try again.",
+  "FACT_CHECK.MATCHED_DOMAIN": "No fact-check matched this exact address. Showing reviews that mention {{domain}}.",
+  "FACT_CHECK.CLAIMANT": "Claimant",
+  "FACT_CHECK.PUBLISHER": "Publisher",
+  "FACT_CHECK.RATING": "Rating",
+  "FACT_CHECK.REVIEW_DATE": "Review date",
+  "FACT_CHECK.READ_REVIEW": "Read the review",
+  "FACT_CHECK.SEARCH": "Search fact-checks"
 }
