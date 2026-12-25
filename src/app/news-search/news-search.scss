@@ -10,21 +10,21 @@
 }
 
 .hero__title {
-  margin: 0.35rem 0 0;
-  max-width: 16ch;
-  font-family: var(--mat-sys-display-small-font);
-  font-size: clamp(2.05rem, 5vw, 3.05rem);
+  margin: 0.3rem 0 0;
+  max-width: 18ch;
+  font-family: var(--mat-sys-headline-small-font);
+  font-size: clamp(1.7rem, 4vw, 2.15rem);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 
 .hero__lede {
-  margin: 0.85rem 0 0;
-  max-width: 38rem;
+  margin: 0.7rem 0 0;
+  max-width: 36rem;
   color: var(--mat-sys-on-surface-variant);
-  font-size: 1.125rem;
+  font-size: 1.02rem;
   line-height: 1.5;
 }
 
@@ -73,8 +73,9 @@
   gap: 0.6rem;
   margin: 0;
   padding: 0.85rem 0.9rem;
-  background: var(--mat-sys-surface-container-low);
-  border-radius: var(--mat-sys-corner-medium);
+  background: var(--mat-sys-surface-container-lowest);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 3px;
   line-height: 1.4;
 }
 

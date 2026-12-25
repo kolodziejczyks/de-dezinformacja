@@ -2,8 +2,9 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--mat-sys-surface);
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  background: #36465d;
+  color: #ffffff;
+  border-bottom: 0;
 }
 
 .topbar__inner {
@@ -24,29 +25,32 @@
 }
 
 .brand__mark {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.7rem;
+  height: 1.7rem;
   flex: 0 0 auto;
-  color: var(--mat-sys-primary);
-}
-
-.brand__mark path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .brand__name {
   margin: 0;
+  color: #ffffff;
   font-family: var(--mat-sys-headline-small-font);
-  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .lang-toggle {
   flex: 0 0 auto;
+  border-color: rgb(255 255 255 / 45%);
+}
+
+:host ::ng-deep .lang-toggle .mat-button-toggle {
+  color: #ffffff;
+  background: transparent;
+}
+
+:host ::ng-deep .lang-toggle .mat-button-toggle-checked {
+  color: #36465d;
+  background: #ffffff;
 }
