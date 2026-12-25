@@ -56,9 +56,31 @@ html {
 
   @include mat.theme-overrides(
     (
-      corner-full: 10px,
+      corner-full: 3px,
     )
   );
+
+  --mat-sys-background: light-dark(#f6f6f6, #1c1c1c);
+  --mat-sys-surface: light-dark(#f6f6f6, #1c1c1c);
+  --mat-sys-on-surface: light-dark(#444444, #e6e6e6);
+  --mat-sys-on-surface-variant: light-dark(#777777, #b5b5b5);
+  --mat-sys-surface-container-lowest: light-dark(#ffffff, #262626);
+  --mat-sys-surface-container-low: light-dark(#ffffff, #262626);
+  --mat-sys-surface-container: light-dark(#f0f0f0, #303030);
+  --mat-sys-surface-container-high: light-dark(#e8e8e8, #383838);
+  --mat-sys-surface-container-highest: light-dark(#e2e2e2, #424242);
+  --mat-sys-outline: light-dark(#c4c4c4, #6a6a6a);
+  --mat-sys-outline-variant: light-dark(#e0e0e0, #3d3d3d);
+  --mat-sys-primary: light-dark(#529ecc, #7eb6e0);
+  --mat-sys-on-primary: light-dark(#ffffff, #102433);
+  --mat-sys-primary-container: light-dark(#e5f2fa, #243e52);
+  --mat-sys-on-primary-container: light-dark(#1b4d70, #d7ebf8);
+  --mat-sys-inverse-primary: light-dark(#7eb6e0, #529ecc);
+  --mat-sys-corner-extra-small: 2px;
+  --mat-sys-corner-small: 3px;
+  --mat-sys-corner-medium: 3px;
+  --mat-sys-corner-large: 4px;
+  --mat-sys-corner-extra-large: 4px;
 }
 
 html,
@@ -86,8 +108,8 @@ body {
 .report-card.mat-mdc-card {
   background: var(--mat-sys-surface-container-lowest);
   border-color: var(--mat-sys-outline-variant);
-  border-radius: var(--mat-sys-corner-large);
-  box-shadow: none;
+  border-radius: 3px;
+  box-shadow: 0 1px 1px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 35%));
 }
 
 .report-card__body {
@@ -113,9 +135,9 @@ body {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 12px;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 3px;
   background: var(--mat-sys-primary-container);
   color: var(--mat-sys-on-primary-container);
 }
@@ -279,9 +301,10 @@ body {
 .fact {
   min-width: 0;
   margin: 0;
-  padding: 0.7rem 0.8rem;
-  background: var(--mat-sys-surface-container);
-  border-radius: var(--mat-sys-corner-small);
+  padding: 0.65rem 0.75rem;
+  background: var(--mat-sys-surface-container-lowest);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 3px;
 }
 
 .fact--wide {
@@ -391,8 +414,8 @@ button.token__code:focus-visible {
   margin: 0;
   padding: 0.12rem 0.55rem;
   border: 0;
-  border-radius: 999px;
-  background: var(--mat-sys-surface-container-highest);
+  border-radius: 3px;
+  background: var(--mat-sys-surface-container);
   color: inherit;
   font: var(--mat-sys-label-medium);
   line-height: 1.4;
